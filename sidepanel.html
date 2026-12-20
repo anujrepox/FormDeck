@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FormDeck</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="fp-shell">
+    <!-- Header -->
+    <header class="fp-header">
+      <div class="fp-brand">
+        <div class="fp-logo-mark" aria-hidden="true">
+          <svg class="fp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+          </svg>
+        </div>
+        <span class="fp-title">FormDeck</span>
+      </div>
+      <div class="fp-header-actions">
+        <button type="button" id="fp-btn-rescan-top" class="fp-icon-btn" title="Re-scan active tab" aria-label="Re-scan active tab">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+            <polyline points="21 3 21 9 15 9"></polyline>
+          </svg>
+        </button>
+        <button type="button" id="fp-btn-settings" class="fp-icon-btn" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+        <button type="button" id="fp-btn-autospeak" class="fp-icon-btn" title="Toggle voice replies" aria-label="Toggle voice replies" aria-pressed="false">
+          <svg class="fp-icon-muted" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <svg class="fp-icon-unmuted hidden" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Collapsible Settings -->
+    <div id="fp-settings-bar" class="fp-settings hidden">
+      <label for="fp-api-url" class="fp-settings-label">Gemini AI Backend URL (Published FormDeck URL)</label>
+      <div class="fp-settings-row">
+        <input id="fp-api-url" type="url" class="fp-input" placeholder="https://your-published-app.run.app" />
+        <button type="button" id="fp-btn-test-url" class="fp-btn-dark-sm">Test</button>
+        <button type="button" id="fp-btn-save-url" class="fp-btn-white-sm">Save</button>
+      </div>
+      <p id="fp-api-status" class="fp-tiny">Auto-connects to FormDeck backend — leave blank for standalone.</p>
+      <button type="button" id="fp-btn-open-perms" class="fp-btn-dark-sm fp-perm-settings-btn">
+        Enable Microphone &amp; Camera
+      </button>
+    </div>
+
+    <!-- Underline tabs + compact language switcher -->
+    <div class="fp-tabbar">
+      <div class="fp-tabs" role="tablist">
+        <button type="button" class="fp-tab active" data-tab="clerk" role="tab">Clerk</button>
+        <button type="button" class="fp-tab" data-tab="scan" role="tab">Scan</button>
+        <button type="button" class="fp-tab" data-tab="docs" role="tab">Docs</button>
+        <button type="button" class="fp-tab" data-tab="review" role="tab">Review</button>
+      </div>
+      <div class="fp-lang-group" role="group" aria-label="Language">
+        <button type="button" class="fp-lang active" data-lang="EN" title="English">EN</button>
+        <button type="button" class="fp-lang" data-lang="HI" title="Hindi">HI</button>
+        <button type="button" class="fp-lang" data-lang="HG" title="Hinglish (ask in Hindi-English, fill in English)">HG</button>
+        <button type="button" class="fp-lang" data-lang="BN" title="Bengali">BN</button>
+      </div>
+    </div>
+
+    <!-- Notice bar -->
+    <div id="fp-notice" class="fp-notice hidden" role="status"></div>
+    <div id="fp-perm-banner" class="fp-perm-banner hidden">
+      <span>Mic/Camera needs one-time approval in a tab.</span>
+      <button type="button" id="fp-btn-grant-perm" class="fp-btn-white-sm">Allow Now</button>
+    </div>
+
+    <!-- Main Content -->
+    <main class="fp-body fp-scroll">
+      <!-- CLERK TAB -->
+      <section id="tab-clerk" class="fp-panel">
+        <div id="fp-voice-card" class="fp-card fp-voice-card">
+          <div class="fp-voice-left">
+            <div class="fp-voice-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 10v3"></path>
+                <path d="M6 6v11"></path>
+                <path d="M10 3v18"></path>
+                <path d="M14 8v7"></path>
+                <path d="M18 5v13"></path>
+                <path d="M22 10v3"></path>
+              </svg>
+            </div>
+            <div class="fp-voice-meta">
+              <p class="fp-card-title" id="fp-voice-title">Voice Guide</p>
+              <p class="fp-card-sub" id="fp-voice-sub">Step-by-step voice filling</p>
+            </div>
+          </div>
+          <div class="fp-voice-actions">
+            <button type="button" id="fp-btn-skip" class="fp-btn-dark-sm hidden">Skip</button>
+            <button type="button" id="fp-btn-guide" class="fp-btn-white-sm">Start</button>
+          </div>
+        </div>
+
+        <div id="fp-messages" class="fp-messages"></div>
+
+        <div id="fp-busy" class="fp-busy hidden">Thinking…</div>
+      </section>
+
+      <!-- SCAN TAB -->
+      <section id="tab-scan" class="fp-panel hidden">
+        <div>
+          <h3 class="fp-h3">ID Card OCR Scanner</h3>
+          <p class="fp-muted">Scan an Aadhaar, PAN, or Passport to fill matching fields on this webpage.</p>
+        </div>
+
+        <div class="fp-camera-box">
+          <video id="fp-video" class="hidden" autoplay playsinline muted></video>
+          <img id="fp-scan-preview" class="hidden" alt="ID Preview" />
+          <div id="fp-camera-empty" class="fp-camera-empty">
+            Start webcam or upload a photo of your ID card.
+          </div>
+        </div>
+
+        <div class="fp-grid-2">
+          <button type="button" id="fp-btn-cam-start" class="fp-btn-white">Open Webcam</button>
+          <button type="button" id="fp-btn-cam-capture" class="fp-btn-white hidden">Capture &amp; Scan</button>
+          <button type="button" id="fp-btn-cam-stop" class="fp-btn-dark hidden">Stop Camera</button>
+          <button type="button" id="fp-btn-scan-upload" class="fp-btn-dark">Upload Photo</button>
+        </div>
+        <input id="fp-scan-file" type="file" accept="image/*" class="hidden" />
+
+        <div id="fp-ocr-result" class="fp-card hidden">
+          <div class="fp-row-between">
+            <span class="fp-card-title">Extracted Details</span>
+            <button type="button" id="fp-btn-ocr-clear" class="fp-link-btn">Clear</button>
+          </div>
+          <dl id="fp-ocr-list" class="fp-dl"></dl>
+          <button type="button" id="fp-btn-ocr-inject" class="fp-btn-emerald">Fill Matching Fields on Page</button>
+        </div>
+      </section>
+
+      <!-- DOCS TAB -->
+      <section id="tab-docs" class="fp-panel hidden">
+        <div>
+          <h3 class="fp-h3">Document Vault</h3>
+          <p class="fp-muted">Saved locally on this device. Attaches to matching fields automatically.</p>
+        </div>
+
+        <div class="fp-card">
+          <div class="fp-row-between">
+            <span class="fp-card-title">Upload Fields</span>
+            <span id="fp-docs-match" class="fp-tiny">0 matched</span>
+          </div>
+          <div id="fp-page-file-fields" class="fp-file-matches"></div>
+          <button type="button" id="fp-btn-attach-all" class="fp-btn-white" disabled>Attach Documents</button>
+        </div>
+
+        <div id="fp-vault-slots" class="fp-card fp-list"></div>
+      </section>
+
+      <!-- REVIEW TAB -->
+      <section id="tab-review" class="fp-panel hidden">
+        <div>
+          <h3 class="fp-h3">Review</h3>
+          <p class="fp-muted">Verify your details before submitting on the page.</p>
+        </div>
+        <div class="fp-card">
+          <div class="fp-row-between">
+            <span class="fp-card-title">Summary</span>
+            <button type="button" id="fp-btn-read-aloud" class="fp-btn-dark-sm">Read Aloud</button>
+          </div>
+          <p id="fp-summary-text" class="fp-summary hidden"></p>
+          <dl id="fp-review-list" class="fp-dl"></dl>
+        </div>
+        <div class="fp-card">
+          <p class="fp-card-title">OTP Verification</p>
+          <p class="fp-muted">Passwords, CVVs, and OTPs are never auto-filled. Enter them manually before submitting.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Composer (visible on Clerk tab) -->
+    <form id="fp-composer" class="fp-composer">
+      <button type="button" id="fp-btn-mic" class="fp-mic-btn" title="Speak answer" aria-label="Start voice input">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+          <line x1="12" x2="12" y1="19" y2="22"></line>
+        </svg>
+      </button>
+      <input id="fp-text-input" type="text" class="fp-composer-input" placeholder="Type or speak your answer…" autocomplete="off" />
+      <button type="submit" id="fp-btn-send" class="fp-send-btn" aria-label="Send">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="22" x2="11" y1="2" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </form>
+  </div>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

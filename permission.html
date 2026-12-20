@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FormDeck — Enable Microphone &amp; Camera</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #000000;
+      color: #f4f4f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color-scheme: dark;
+    }
+    .card {
+      width: min(440px, calc(100vw - 32px));
+      background: #0a0a0c;
+      border: 1px solid #27272a;
+      border-radius: 14px;
+      padding: 28px;
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+    p {
+      margin: 0 0 20px;
+      font-size: 13px;
+      color: #a1a1aa;
+      line-height: 1.5;
+    }
+    .btn {
+      width: 100%;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #09090b;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: #e4e4e7; }
+    .btn:disabled { background: #27272a; color: #71717a; cursor: not-allowed; }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn-dark {
+      flex: 1;
+      padding: 9px 12px;
+      border: 1px solid #27272a;
+      border-radius: 8px;
+      background: #000000;
+      color: #d4d4d8;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn-dark:hover { background: #18181b; }
+    .status {
+      margin-top: 16px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.45;
+      display: none;
+    }
+    .status.ok {
+      display: block;
+      border: 1px solid #064e3b;
+      background: #05110d;
+      color: #a7f3d0;
+    }
+    .status.err {
+      display: block;
+      border: 1px solid #7f1d1d;
+      background: #160809;
+      color: #fecaca;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Enable Mic &amp; Camera</h1>
+    <p>
+      Chrome does not show permission popups inside a Side Panel.
+      Allow access here once, and FormDeck's Side Panel will have full microphone and webcam access everywhere.
+    </p>
+    <button type="button" id="btn-allow-mic" class="btn">Allow Microphone</button>
+    <div class="btn-row">
+      <button type="button" id="btn-allow-cam" class="btn-dark">Allow Camera</button>
+      <button type="button" id="btn-allow-both" class="btn-dark">Allow Both</button>
+    </div>
+    <div id="status" class="status"></div>
+  </div>
+  <script src="permission.js"></script>
+</body>
+</html>
